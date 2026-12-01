@@ -1,6 +1,6 @@
 # Citation check over REST
 
-Use this when the host has an API token but no MCP client. The REST call is the twin of the MCP tool `check_citations`: same arguments, same answer, same price.
+Use this when the host has an API token but no MCP client. The REST call is the twin of the MCP tool `verify_german_legal_citations`: same arguments, same answer, same price.
 
 ## Setup
 

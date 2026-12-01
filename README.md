@@ -49,7 +49,7 @@ Official SDKs for Node, Python, PHP, Go and Rust: see the Klaracase GitHub organ
 
 - The skills are plain text files. They send nothing.
 - Tool arguments go to klaracase.de only. Search text is processed in the EU.
-- `check_citations` saves each check in your Klaracase account. It deletes the input text after 90 days. It keeps the findings.
+- `verify_german_legal_citations` saves each check in your Klaracase account. It deletes the input text after 90 days. It keeps the findings.
 - The agent sends the text you give it to the model that runs your agent. That part depends on your agent, not on Klaracase.
 
 Privacy policy: https://klaracase.de/privacy
@@ -58,7 +58,7 @@ Privacy policy: https://klaracase.de/privacy
 
 - Create a token at https://klaracase.de/settings/api-tokens. You need a login and a verified email. The token works on MCP and on REST. It is bound to the organization that is open when you create it.
 - A new verified account gets 30 free credits, valid for 30 days.
-- `corpus_coverage` and `list_facets` are free. `search_decisions`, `cross_type_search`, `get_decision` and `get_norm` cost 1 credit. `get_citation_graph` costs 2. `assemble_datapackage` costs 5. A citation check costs 2 credits up to 10,000 characters, 3 up to 15,000 and 4 at 20,000.
+- `check_german_law_coverage` and `list_german_law_search_filters` are free. `search_german_court_decisions`, `search_german_law_for_legal_question`, `get_german_court_decision` and `get_german_statute_current_text` cost 1 credit. `get_german_case_citations` costs 2. `export_german_court_decisions` costs 5. A citation check costs 2 credits up to 10,000 characters, 3 up to 15,000 and 4 at 20,000.
 - The same call again in the same credit period costs 0.
 - Credits renew per credit period: the UTC calendar month for free organizations, the paid billing period for subscribers. Unused credits do not roll over.
 

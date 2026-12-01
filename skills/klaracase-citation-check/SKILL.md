@@ -1,6 +1,6 @@
 ---
 name: klaracase-citation-check
-description: Use when the user pastes a German legal text (Schriftsatz, Urteil, Beschluss, memo, draft, or an AI-written legal text) and asks to check its citations, "Fundstellen prüfen", "Zitate prüfen", or whether the decisions and statutes are real, correctly cited or traceable. Runs the Klaracase citation check through the MCP tool check_citations or the REST call POST /api/v1/citation-checks, and reports one of seven verdicts per citation. Also says when get_decision or get_norm is enough, how to read partial runs, and the length limits. German law only.
+description: Use when the user pastes a German legal text (Schriftsatz, Urteil, Beschluss, memo, draft, or an AI-written legal text) and asks to check its citations, "Fundstellen prüfen", "Zitate prüfen", or whether the decisions and statutes are real, correctly cited or traceable. Runs the Klaracase citation check through the MCP tool verify_german_legal_citations or the REST call POST /api/v1/citation-checks, and reports one of seven verdicts per citation. Also says when get_german_court_decision or get_german_statute_current_text is enough, how to read partial runs, and the length limits. German law only.
 license: MIT
 metadata:
   author: "SPARQ VENTURES UG (haftungsbeschränkt)"
@@ -26,7 +26,7 @@ The citation check returns one verdict per citation, with offsets into the exact
 MCP server (streamable HTTP):  https://klaracase.de/mcp
 Auth:        Bearer token, or OAuth sign-in in clients that support it
 Token page:  https://klaracase.de/settings/api-tokens
-             (ability needed for check_citations: citation-check)
+             (ability needed for verify_german_legal_citations: citation-check)
 REST base:   https://klaracase.de/api/v1   (Authorization: Bearer <token>)
 ```
 
@@ -36,11 +36,11 @@ New verified accounts get 30 free credits, valid for 30 days. Tool guide: https:
 
 ## Pick the right tool
 
-- **A text with several citations:** use `check_citations`. This is the case for a draft, a Schriftsatz, a memo, or text written by an AI model.
-- **One decision the user already named:** use `get_decision` with the Aktenzeichen. It confirms the decision exists and lets you read what it says.
-- **One statute citation:** use `get_norm` ("§ 626 Abs. 2 BGB"). It returns the current wording of that norm.
-- **Does a decision say what the draft claims it says?** `check_citations` does not answer that. Read the decision with `get_decision`, using a Randnummer window or a named `section`, and compare.
-- **Finding authority for a point in the draft:** use `search_decisions` or `cross_type_search`. `check_citations` does not find decisions. The skill `klaracase-german-legal-research` covers them.
+- **A text with several citations:** use `verify_german_legal_citations`. This is the case for a draft, a Schriftsatz, a memo, or text written by an AI model.
+- **One decision the user already named:** use `get_german_court_decision` with the Aktenzeichen. It confirms the decision exists and lets you read what it says.
+- **One statute citation:** use `get_german_statute_current_text` ("§ 626 Abs. 2 BGB"). It returns the current wording of that norm.
+- **Does a decision say what the draft claims it says?** `verify_german_legal_citations` does not answer that. Read the decision with `get_german_court_decision`, using a Randnummer window or a named `section`, and compare.
+- **Finding authority for a point in the draft:** use `search_german_court_decisions` or `search_german_law_for_legal_question`. `verify_german_legal_citations` does not find decisions. The skill `klaracase-german-legal-research` covers them.
 
 ## Before you call it
 
@@ -55,7 +55,7 @@ New verified accounts get 30 free credits, valid for 30 days. Tool guide: https:
 
 The verdict is always one of these seven words. Never invent an eighth. Only `discrepancy` says that something is wrong. `not_found` is absence of evidence, never proof that a citation is invented. The other five run from confirmation to a limit of the tool.
 
-- `verified_corpus`: the citation matches a real decision or a statute § in the corpus. It proves the decision exists, not that the quote or proposition holds. Read it with `get_decision` before relying on it.
+- `verified_corpus`: the citation matches a real decision or a statute § in the corpus. It proves the decision exists, not that the quote or proposition holds. Read it with `get_german_court_decision` before relying on it.
 - `verified_external`: confirmed by the external register. The MCP tool and the REST call skip that stage, but this verdict can appear on a reused earlier run.
 - `not_found`: not in the corpus. Absence of evidence, never proof that a citation is invented.
 - `out_of_coverage`: outside the indexed range of that court, or outside the jurisdictions covered.
@@ -81,7 +81,7 @@ The exact wording to give the user for each verdict, the `evidence.reason` value
 1. Start with the totals: how many distinct citations, how many per verdict, and whether the run was `partial`.
 2. List each distinct citation once, in reading order, from `unique_citations`. Give the citation as the user wrote it, its verdict, and in one sentence what that verdict means here. Do not group on `raw_text`.
 3. For `verified_corpus` on a decision, give court, date and Aktenzeichen from `matched_decision`. Do not state more than the verdict says.
-4. For every `not_found`, `out_of_coverage`, `ambiguous`, `unverifiable` and `discrepancy`, give the reason and what the user can do next. For a missing decision, try `get_decision` with the exact Aktenzeichen or `search_decisions` for a near match. Say what each of those returned.
+4. For every `not_found`, `out_of_coverage`, `ambiguous`, `unverifiable` and `discrepancy`, give the reason and what the user can do next. For a missing decision, try `get_german_court_decision` with the exact Aktenzeichen or `search_german_court_decisions` for a near match. Say what each of those returned.
 5. Never call a citation invented, made up or non-existent beyond what its verdict says. `not_found` is not such a claim. Only `discrepancy` says that something is wrong, and only in the way its evidence states.
 6. Close with what the check did not cover: corpus only, no external register, Satz, Nr. and lit. below the § not checked, and whether the cited decisions support the propositions they are cited for.
 
@@ -95,7 +95,7 @@ The exact wording to give the user for each verdict, the `evidence.reason` value
 ## When the call is refused
 
 - `text_too_long`: send the user to the web app Citation Check.
-- `not_german_legal_text`: ask for more of the surrounding text, or check the single citation with `get_decision` or `get_norm`.
+- `not_german_legal_text`: ask for more of the surrounding text, or check the single citation with `get_german_court_decision` or `get_german_statute_current_text`.
 - Text under 50 characters, or a `reference_date` that is not a calendar day: fix the argument and retry. On MCP these come back as prose without an error code. On REST they are `validation_failed`.
 - `insufficient_credits`, `unauthenticated`, `no_billable_organization`, `token_ability_missing`: pass on the `message` (REST: `detail`). It says what the user has to do.
 - `rate_limited`: wait the stated `retry_after_seconds`, then retry once. Nothing ran and nothing was charged. A rate limit says nothing about the citations.

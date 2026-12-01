@@ -1,6 +1,6 @@
 {
   "name": "klaracase",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Check the citations in a German legal text and research German case law and statutes with Klaracase. Two skills and a remote MCP connection (https://klaracase.de/mcp).",
   "author": {
     "name": "SPARQ VENTURES UG (haftungsbeschränkt)",

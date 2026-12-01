@@ -12,17 +12,17 @@ Use this when the host has an API token but no MCP client. Each REST operation i
 
 | MCP tool | REST call | Credits | Ability |
 | --- | --- | --- | --- |
-| `search_decisions` | `GET /decisions/search?query=...` | 1 | `search` |
-| `cross_type_search` | `GET /search?query=...` | 1 | `search` |
-| `get_decision` | `GET /decisions/{id}` | 1 | `read` |
-| `get_norm` | `GET /norms/{reference}` | 1 | `read` |
-| `get_citation_graph` | `GET /decisions/{id}/citations` | 2 | `graph` |
-| `assemble_datapackage` | `POST /datapackages` (JSON body) | 5 | `datapackage` |
-| `check_citations` | `POST /citation-checks` (JSON body) | from 2 | `citation-check` |
-| `corpus_coverage` | `GET /corpus/coverage` | free | `read` |
-| `list_facets` | `GET /corpus/facets/{field}` | free | `read` |
+| `search_german_court_decisions` | `GET /decisions/search?query=...` | 1 | `search` |
+| `search_german_law_for_legal_question` | `GET /search?query=...` | 1 | `search` |
+| `get_german_court_decision` | `GET /decisions/{id}` | 1 | `read` |
+| `get_german_statute_current_text` | `GET /norms/{reference}` | 1 | `read` |
+| `get_german_case_citations` | `GET /decisions/{id}/citations` | 2 | `graph` |
+| `export_german_court_decisions` | `POST /datapackages` (JSON body) | 5 | `datapackage` |
+| `verify_german_legal_citations` | `POST /citation-checks` (JSON body) | from 2 | `citation-check` |
+| `check_german_law_coverage` | `GET /corpus/coverage` | free | `read` |
+| `list_german_law_search_filters` | `GET /corpus/facets/{field}` | free | `read` |
 
-The query and body parameters have the same names as the MCP arguments. Two differences: on REST, `corpus_coverage` and `list_facets` need the ability `read` (on MCP they need `search`), and `GET /decisions/{id}/citations` is the REST name of `get_citation_graph`.
+The query and body parameters have the same names as the MCP arguments. Two differences: on REST, `check_german_law_coverage` and `list_german_law_search_filters` need the ability `read` (on MCP they need `search`), and `GET /decisions/{id}/citations` is the REST name of `get_german_case_citations`.
 
 ## Examples
 
@@ -62,7 +62,7 @@ Every error is `application/problem+json` with `type`, `title`, `status`, `detai
 | `rate_limited` | 429 | `retry_after_seconds` | Wait that long, then retry. Nothing ran. The limit is 60 requests per minute per token. |
 | `volume_cap` | 429 | `unit`, `cap`, `resets_at`, `retry_after_seconds` | A daily cap was reached. Nothing ran or was charged. |
 | `validation_failed` | 422 | `errors` | Fix the named argument. |
-| `not_found` | 404 | | No such decision or norm. Try `get_decision` with the exact Aktenzeichen, or search. |
+| `not_found` | 404 | | No such decision or norm. Try `get_german_court_decision` with the exact Aktenzeichen, or search. |
 | `ambiguous_aktenzeichen` | 422 | `candidates` | Add `court` or `date`. |
 | `search_timeout`, `index_unavailable`, `backend_unavailable` | 503 | | The call did not run. Retry later. Do not report it as an empty result. |
 
