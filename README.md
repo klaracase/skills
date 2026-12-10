@@ -57,10 +57,10 @@ Privacy policy: https://klaracase.de/privacy
 ## Credits and account
 
 - Create a token at https://klaracase.de/settings/api-tokens. You need a login and a verified email. The token works on MCP and on REST. It is bound to the organization that is open when you create it.
-- A new verified account gets 30 free credits, valid for 30 days.
-- `check_german_law_coverage` and `list_german_law_search_filters` are free. `search_german_court_decisions`, `search_german_law_for_legal_question`, `get_german_court_decision` and `get_german_statute_current_text` cost 1 credit. `get_german_case_citations` costs 2. `export_german_court_decisions` costs 5. A citation check costs 2 credits up to 10,000 characters, 3 up to 15,000 and 4 at 20,000.
+- A new verified account gets 100 free starter credits once, valid for 30 days.
+- `check_german_law_coverage`, `list_german_law_search_filters` and `get_german_statute_current_text` (within the daily statute allowance) are free. `search_german_court_decisions` and `search_german_law_for_legal_question` cost 1 credit. `get_german_court_decision` costs 2. `get_german_case_citations` costs 3. `export_german_court_decisions` costs 1 credit per decision (up to 10 for 10 decisions). A citation check costs `max(5, ceil(characters / 10,000))` credits (5 credits up to 50,000 characters; 5 credits at the 20,000-character MCP/REST cap).
 - The same call again in the same credit period costs 0.
-- Credits renew per credit period: the UTC calendar month for free organizations, the paid billing period for subscribers. Unused credits do not roll over.
+- Credits renew per paid billing period for subscribers; Free starter credits are granted once for 30 days and do not renew. Unused credits do not roll over.
 
 ## Limits
 

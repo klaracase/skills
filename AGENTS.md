@@ -25,13 +25,13 @@ Read the matching SKILL.md before you call a Klaracase tool. Details are in each
 
 ## Credits
 
-- Free tools: `check_german_law_coverage`, `list_german_law_search_filters`, uploads and read-backs.
-- `search_german_court_decisions`, `search_german_law_for_legal_question`, `get_german_court_decision`, `get_german_statute_current_text`: 1 credit each.
-- `get_german_case_citations`: 2 credits. `export_german_court_decisions`: 5 credits.
-- `verify_german_legal_citations`: 2 credits up to 10,000 characters, 3 up to 15,000, 4 at 20,000.
+- Free tools: `check_german_law_coverage`, `list_german_law_search_filters`, `get_german_statute_current_text` (within the daily statute allowance), uploads and read-backs.
+- `search_german_court_decisions`, `search_german_law_for_legal_question`: 1 credit each.
+- `get_german_court_decision`: 2 credits. `get_german_case_citations`: 3 credits. `export_german_court_decisions`: 1 credit per decision (up to 10 for 10 decisions).
+- `verify_german_legal_citations`: `max(5, ceil(characters / 10,000))` credits (5 credits up to 50,000 characters; 5 credits at the 20,000-character MCP/REST cap).
 - A repeat of the same call in the same credit period costs 0.
-- Credits renew per credit period: the UTC calendar month for free organizations, the paid billing period for subscribers. Unused credits do not roll over.
-- A new verified account gets 30 free credits, valid for 30 days.
+- Credits renew per paid billing period for subscribers; Free starter credits are granted once for 30 days and do not renew. Unused credits do not roll over.
+- A new verified account gets 100 free starter credits once, valid for 30 days.
 
 ## The one rule
 

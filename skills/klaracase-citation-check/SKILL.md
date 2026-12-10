@@ -32,7 +32,7 @@ REST base:   https://klaracase.de/api/v1   (Authorization: Bearer <token>)
 
 The same token works as a Bearer token on MCP and on REST. If the host has the Klaracase MCP tools, use them. If it has only a token and a shell or an HTTP client, use REST: see `references/rest.md`. If it has neither, tell the user to connect the MCP server or create a token. Do not guess the answer.
 
-New verified accounts get 30 free credits, valid for 30 days. Tool guide: https://klaracase.de/docs/mcp/tools-guide
+New verified accounts get 100 free starter credits once, valid for 30 days. Tool guide: https://klaracase.de/docs/mcp/tools-guide
 
 ## Pick the right tool
 
@@ -49,7 +49,7 @@ New verified accounts get 30 free credits, valid for 30 days. Tool guide: https:
 - The text must show at least two of five legal-signal categories: a norm with § or Artikel, a German court, an Aktenzeichen-shaped docket, German legal-prose markers ("Abs.", "Urteil", "vgl."), or English legal markers. A lone statute sentence is refused with `not_german_legal_text`, however long it is. Send the surrounding sentences or the cited decision. Padding does not help.
 - `reference_date` is optional (`YYYY-MM-DD`). It dates statute citations whose own sentence names no date, and only affects the pre-reform-numbering advisory. It changes no verdict. Pass the document date when the user gives one.
 - Send the user's text unchanged. Offsets in the answer are Unicode codepoint offsets into that exact string.
-- The call is not read-only. Each check is saved in the user's Citation Check history in Klaracase, and the input text is deleted after 90 days (the findings are kept). It costs credits: at least 2, and more for longer text (2 up to 10,000 characters, 3 up to 15,000, 4 at 20,000). `credits.cost` is what the call took. Identical text again in the same credit period costs 0. If the user did not clearly ask for a check, say what it costs and that it is saved before you run it.
+- The call is not read-only. Each check is saved in the user's Citation Check history in Klaracase, and the input text is deleted after 90 days (the findings are kept). It costs credits: `max(5, ceil(characters / 10,000))` (5 credits up to 50,000 characters; 5 credits at the 20,000-character MCP/REST cap). `credits.cost` is what the call took. Identical text again in the same credit period costs 0. If the user did not clearly ask for a check, say what it costs and that it is saved before you run it.
 
 ## The seven verdicts
 

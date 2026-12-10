@@ -14,11 +14,11 @@ Use this when the host has an API token but no MCP client. Each REST operation i
 | --- | --- | --- | --- |
 | `search_german_court_decisions` | `GET /decisions/search?query=...` | 1 | `search` |
 | `search_german_law_for_legal_question` | `GET /search?query=...` | 1 | `search` |
-| `get_german_court_decision` | `GET /decisions/{id}` | 1 | `read` |
-| `get_german_statute_current_text` | `GET /norms/{reference}` | 1 | `read` |
-| `get_german_case_citations` | `GET /decisions/{id}/citations` | 2 | `graph` |
-| `export_german_court_decisions` | `POST /datapackages` (JSON body) | 5 | `datapackage` |
-| `verify_german_legal_citations` | `POST /citation-checks` (JSON body) | from 2 | `citation-check` |
+| `get_german_court_decision` | `GET /decisions/{id}` | 2 | `read` |
+| `get_german_statute_current_text` | `GET /norms/{reference}` | free (daily allowance) | `read` |
+| `get_german_case_citations` | `GET /decisions/{id}/citations` | 3 | `graph` |
+| `export_german_court_decisions` | `POST /datapackages` (JSON body) | 1 per decision (up to 10) | `datapackage` |
+| `verify_german_legal_citations` | `POST /citation-checks` (JSON body) | from 5 | `citation-check` |
 | `check_german_law_coverage` | `GET /corpus/coverage` | free | `read` |
 | `list_german_law_search_filters` | `GET /corpus/facets/{field}` | free | `read` |
 
@@ -34,11 +34,11 @@ curl -sS -G https://klaracase.de/api/v1/decisions/search \
   --data-urlencode "court=BGH" \
   --data-urlencode "date_from=2015-01-01"
 
-# Read one decision by Aktenzeichen. Encode the slash as %2F (1 credit)
+# Read one decision by Aktenzeichen. Encode the slash as %2F (2 credits)
 curl -sS "https://klaracase.de/api/v1/decisions/VIII%20ZR%20271%2F17?section=Gr%C3%BCnde" \
   -H "Authorization: Bearer $KLARACASE_API_TOKEN"
 
-# Read one norm (1 credit)
+# Read one norm (free within daily statute allowance)
 curl -sS "https://klaracase.de/api/v1/norms/%C2%A7%20535%20BGB" \
   -H "Authorization: Bearer $KLARACASE_API_TOKEN"
 ```

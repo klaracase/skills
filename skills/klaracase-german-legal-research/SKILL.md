@@ -31,7 +31,7 @@ REST base:   https://klaracase.de/api/v1   (Authorization: Bearer <token>)
 
 The same token works as a Bearer token on MCP and on REST. If the host has the Klaracase MCP tools, use them. If it has only a token and a shell or an HTTP client, use REST: see `references/rest.md`. If it has neither, tell the user to connect the MCP server or create a token.
 
-Five token abilities exist: `search`, `read`, `graph`, `datapackage`, `citation-check`. A missing one is refused with `token_ability_missing` before anything runs. New verified accounts get 30 free credits, valid for 30 days. Tool guide: https://klaracase.de/docs/mcp/tools-guide
+Five token abilities exist: `search`, `read`, `graph`, `datapackage`, `citation-check`. A missing one is refused with `token_ability_missing` before anything runs. New verified accounts get 100 free starter credits once, valid for 30 days. Tool guide: https://klaracase.de/docs/mcp/tools-guide
 
 ## Choose the tool
 
@@ -39,10 +39,10 @@ Five token abilities exist: `search`, `read`, `graph`, `datapackage`, `citation-
 | --- | --- | --- |
 | Decisions on a legal question | `search_german_court_decisions` | 1 per distinct query |
 | The statute and the case law together | `search_german_law_for_legal_question` | 1 per distinct query |
-| One decision, by Aktenzeichen, ECLI or `id` | `get_german_court_decision` | 1 per decision per credit period |
-| One statute norm, by citation ("§ 535 BGB", "Art. 6 DSGVO") | `get_german_statute_current_text` | 1 per norm per credit period |
-| What a decision relies on, or who cites it | `get_german_case_citations` | 2 per call |
-| Several known decisions as one grounded package | `export_german_court_decisions` | 5 per call |
+| One decision, by Aktenzeichen, ECLI or `id` | `get_german_court_decision` | 2 per decision per credit period |
+| One statute norm, by citation ("§ 535 BGB", "Art. 6 DSGVO") | `get_german_statute_current_text` | free (within daily statute allowance) |
+| What a decision relies on, or who cites it | `get_german_case_citations` | 3 per call |
+| Several known decisions as one grounded package | `export_german_court_decisions` | 1 per decision (up to 10) |
 | Whether the collection holds a court or period | `check_german_law_coverage` | free |
 | Valid values for a filter | `list_german_law_search_filters` | free |
 
