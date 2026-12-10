@@ -7,6 +7,7 @@ is not https or names a host outside the allowlist. Also fails on banned wording
 and script docstrings. Run the self-test: python3 -I scripts/validate_skills.py --self-test
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -121,6 +122,33 @@ def check_copy() -> list:
     return errors
 
 
+def validate_tools_json_text(text: str, label: str = "tools/anthropic-tools.json") -> list:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        return [f"{label}: invalid JSON ({exc})"]
+    if not isinstance(data, list) or not data:
+        return [f"{label}: expected a non-empty JSON array of tool definitions"]
+    errors = []
+    for idx, entry in enumerate(data):
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("name"), str)
+            or not entry["name"]
+            or not isinstance(entry.get("description"), str)
+            or not isinstance(entry.get("input_schema"), dict)
+        ):
+            errors.append(f"{label}[{idx}]: invalid tool definition shape")
+    return errors
+
+
+def check_tools_json() -> list:
+    path = ROOT / "tools" / "anthropic-tools.json"
+    if not path.exists():
+        return ["tools/anthropic-tools.json: file missing"]
+    return validate_tools_json_text(path.read_text(encoding="utf-8"), str(path.relative_to(ROOT)))
+
+
 def self_test() -> int:
     flagged = [
         "This stops hallucinations.",
@@ -155,6 +183,13 @@ def self_test() -> int:
     failures += [url for url in bad_urls if url_problem(url) is None]
     failures += [url for url in good_urls if url_problem(url) is not None]
     failures += [text for text in allowed if find_banned_copy(text)]
+    if not validate_tools_json_text("wrote 11 tools to tools/anthropic-tools.json\n", "bad.json"):
+        failures.append("invalid tools JSON was not flagged")
+    if validate_tools_json_text(
+        '[{"name":"search_decisions","description":"Search.","input_schema":{"type":"object"}}]',
+        "good.json",
+    ):
+        failures.append("valid tools JSON was flagged")
     for text in failures:
         print(f"self-test failed: {text!r}")
     print(f"copy lint self-test: {len(failures)} failures")
@@ -170,6 +205,7 @@ def main() -> int:
         errors += check_skill(skill_file)
     errors += check_urls()
     errors += check_copy()
+    errors += check_tools_json()
     for error in errors:
         print(error)
     print(f"{len(skill_files)} skills checked, {len(errors)} problems")

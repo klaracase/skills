@@ -81,7 +81,7 @@ def main() -> int:
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(tools, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {len(tools)} tools to {out}")
+    print(f"wrote {len(tools)} tools to {out}", file=sys.stderr)
     return 0
 
 

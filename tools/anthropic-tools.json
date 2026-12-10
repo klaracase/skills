@@ -1,5 +1,7 @@
-wrote 11 tools to /var/home/altan/projects/klaracase-workspace/sdks/.worktrees/skills-sync-0.122/tools/anthropic-tools.json
-g citation edges in one structured payload, as grounded context for a language model: the REST twin of the MCP tool `assemble_datapackage`. One credit per decision in the package, per set of decisions and options per credit period. A full-text package also includes the unlock of each decision it serves whole, so a later read of one is free in the same period.",
+[
+  {
+    "name": "assemble_datapackage",
+    "description": "Assemble a datapackage. Up to ten decisions with their outgoing citation edges in one structured payload, as grounded context for a language model: the REST twin of the MCP tool `assemble_datapackage`. One credit per decision in the package, per set of decisions and options per credit period. A full-text package also includes the unlock of each decision it serves whole, so a later read of one is free in the same period.",
     "input_schema": {
       "type": "object",
       "properties": {
