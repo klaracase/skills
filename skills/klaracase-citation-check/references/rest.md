@@ -54,7 +54,7 @@ Every error is `application/problem+json` with `type`, `title`, `status`, `detai
 | `unauthenticated` | 401 | The token is missing, expired or revoked. |
 | `backend_unavailable` | 503 | The check did not run and the charge was given back. Tell the user. Do not report it as a result. |
 
-Other codes that can occur: `token_org_missing`, `token_org_membership_lost`, `two_factor_required`, `volume_cap`, `document_unavailable`. Pass on the `detail` to the user.
+Other codes that can occur: `token_org_missing`, `token_org_membership_lost`, `two_factor_required`, `volume_cap`, `statute_cap`, `document_unavailable`. Pass on the `detail` to the user.
 
 A 429 or 503 means nothing ran and nothing was charged, so a retry is safe. Never retry a 402 or another 4xx.
 

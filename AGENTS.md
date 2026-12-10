@@ -1,7 +1,8 @@
 # Klaracase skills for coding agents
 
 This repository holds two agent skills and a Claude Code plugin for Klaracase. Klaracase holds
-German court decisions and German statutes, linked by a resolved citation graph. It covers
+German court decisions, German statutes and German administrative tax guidance (BMF letters and
+guidance sets such as EStR, EStH, UStAE and AEAO), linked by a resolved citation graph. It covers
 German law only.
 
 ## Which skill answers what
@@ -10,7 +11,8 @@ German law only.
   whether its citations are real or traceable. Runs a citation check and reports one of seven
   verdicts per citation.
 - `skills/klaracase-german-legal-research/SKILL.md`: the user asks what German courts decided,
-  or for the text of a decision or a statute. Search, read, follow citations.
+  or for the text of a decision, a statute or a BMF guidance letter/handbook section. Search, read,
+  follow citations and build research rooms.
 
 Read the matching SKILL.md before you call a Klaracase tool. Details are in each skill's
 `references/` folder.
@@ -25,9 +27,10 @@ Read the matching SKILL.md before you call a Klaracase tool. Details are in each
 
 ## Credits
 
-- Free tools: `check_german_law_coverage`, `list_german_law_search_filters`, `get_german_statute_current_text` (within the daily statute allowance), uploads and read-backs.
-- `search_german_court_decisions`, `search_german_law_for_legal_question`: 1 credit each.
+- Free tools: `check_german_law_coverage`, `list_german_law_search_filters`, `show_german_law_sources`, `get_german_statute_current_text` (within the daily statute allowance), research room previews, uploads and read-backs.
+- `search_german_court_decisions`, `search_german_law_for_legal_question`, `get_german_bmf_and_tax_guidance`: 1 credit each (a guidance set without a section is free).
 - `get_german_court_decision`: 2 credits. `get_german_case_citations`: 3 credits. `export_german_court_decisions`: 1 credit per decision (up to 10 for 10 decisions).
+- `create_research_room`: preview is free; saving uses the plan's included room allowance, then 10 credits per extra room.
 - `verify_german_legal_citations`: `max(5, ceil(characters / 10,000))` credits (5 credits up to 50,000 characters; 5 credits at the 20,000-character MCP/REST cap).
 - A repeat of the same call in the same credit period costs 0.
 - Credits renew per paid billing period for subscribers; Free starter credits are granted once for 30 days and do not renew. Unused credits do not roll over.

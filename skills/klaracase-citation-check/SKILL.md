@@ -45,7 +45,7 @@ New verified accounts get 100 free starter credits once, valid for 30 days. Tool
 ## Before you call it
 
 - `text` is required. It must be at least 50 characters and at most 20,000 characters. Longer input is refused with `text_too_long`.
-- Long documents belong in the Citation Check of the Klaracase web app at klaracase.de, which takes documents of up to 150,000 characters, also consults the external register, and can re-check a run. Tell the user that, instead of cutting their document without saying so.
+- Long documents belong in the Citation Check of the Klaracase web app at klaracase.de, which takes documents of up to 150,000 characters and can re-check a run. Tell the user that, instead of cutting their document without saying so.
 - The text must show at least two of five legal-signal categories: a norm with § or Artikel, a German court, an Aktenzeichen-shaped docket, German legal-prose markers ("Abs.", "Urteil", "vgl."), or English legal markers. A lone statute sentence is refused with `not_german_legal_text`, however long it is. Send the surrounding sentences or the cited decision. Padding does not help.
 - `reference_date` is optional (`YYYY-MM-DD`). It dates statute citations whose own sentence names no date, and only affects the pre-reform-numbering advisory. It changes no verdict. Pass the document date when the user gives one.
 - Send the user's text unchanged. Offsets in the answer are Unicode codepoint offsets into that exact string.
@@ -56,7 +56,7 @@ New verified accounts get 100 free starter credits once, valid for 30 days. Tool
 The verdict is always one of these seven words. Never invent an eighth. Only `discrepancy` says that something is wrong. `not_found` is absence of evidence, never proof that a citation is invented. The other five run from confirmation to a limit of the tool.
 
 - `verified_corpus`: the citation matches a real decision or a statute § in the corpus. It proves the decision exists, not that the quote or proposition holds. Read it with `get_german_court_decision` before relying on it.
-- `verified_external`: confirmed by the external register. The MCP tool and the REST call skip that stage, but this verdict can appear on a reused earlier run.
+- `verified_external`: confirmed by an earlier external-register check on a reused run. New checks are corpus-only.
 - `not_found`: not in the corpus. Absence of evidence, never proof that a citation is invented.
 - `out_of_coverage`: outside the indexed range of that court, or outside the jurisdictions covered.
 - `ambiguous`: several corpus decisions match.
