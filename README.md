@@ -1,6 +1,6 @@
 # Klaracase skills for coding agents
 
-These skills teach a coding agent to use Klaracase. Klaracase holds German court decisions, German statutes and German administrative tax guidance (BMF letters and guidance sets such as EStR, EStH, UStAE and AEAO), linked by a resolved citation graph. It covers German law only.
+These skills teach a coding agent to use klaracase. klaracase indexes and structures public German court decisions, federal statutes and German administrative tax guidance (BMF letters and guidance sets such as EStR, EStH, UStAE and AEAO) into a resolved Legal Discovery Graph for search and citation checks. It covers German law only.
 
 Klaracase is a research tool. It finds and verifies sources. It gives no legal advice and does not replace a lawyer's review.
 

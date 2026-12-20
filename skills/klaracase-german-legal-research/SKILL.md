@@ -10,7 +10,7 @@ metadata:
 
 # German legal research with Klaracase
 
-Klaracase holds German court decisions, German statutes and German administrative tax guidance (BMF letters and guidance sets such as EStR, EStH, UStAE and AEAO), linked by a resolved citation graph. It covers German law only.
+klaracase indexes and structures public German court decisions, federal statutes and German administrative tax guidance (BMF letters and guidance sets such as EStR, EStH, UStAE and AEAO) into a resolved Legal Discovery Graph. It covers German law only.
 
 Klaracase is a research tool. It finds and verifies sources. It gives no legal advice and does not replace a lawyer's review. Say so when the user asks for a recommendation on their own case, and keep to what the sources say.
 

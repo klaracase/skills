@@ -10,7 +10,7 @@ metadata:
 
 # Checking citations with Klaracase
 
-Klaracase holds German court decisions and German statutes, linked by a resolved citation graph. Its citation check reads a German legal text, finds every court-decision and statute citation in it, and traces each one to a source in the Klaracase corpus. The result is traceability: it shows which citations can be found, not whether the law is right.
+klaracase indexes and structures public German court decisions and federal statutes into a resolved Legal Discovery Graph. Its citation check reads a German legal text, finds every court-decision and statute citation in it, and traces each one against the klaracase index. The result is traceability: it shows which citations can be found, not whether the law is right.
 
 The citation check returns one verdict per citation, with offsets into the exact text you sent. It is a research tool. It gives no legal advice and does not replace a lawyer's review.
 

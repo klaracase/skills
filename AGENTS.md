@@ -1,9 +1,9 @@
 # Klaracase skills for coding agents
 
-This repository holds two agent skills and a Claude Code plugin for Klaracase. Klaracase holds
-German court decisions, German statutes and German administrative tax guidance (BMF letters and
-guidance sets such as EStR, EStH, UStAE and AEAO), linked by a resolved citation graph. It covers
-German law only.
+This repository holds two agent skills and a Claude Code plugin for klaracase. klaracase indexes
+and structures public German court decisions, federal statutes and German administrative tax
+guidance (BMF letters and guidance sets such as EStR, EStH, UStAE and AEAO) into a resolved Legal
+Discovery Graph for search and citation checks. It covers German law only.
 
 ## Which skill answers what
 
